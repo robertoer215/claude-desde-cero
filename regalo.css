@@ -27,6 +27,8 @@
   .regalo { max-width: 44rem; }
   .regalo header .boton { width: auto; }
 }
+.solo-pdf { display: none; }
+
 /* PDF: hoja A4 con fondo blanco, para leer o imprimir */
 @media print {
   @page { size: A4; margin: 17mm 18mm; }
@@ -34,6 +36,8 @@
   .regalo { padding: 1.25rem 0 0; max-width: none; }
   .regalo h1 .letras { width: auto; height: 6rem; }
   .regalo .gancho { margin-top: 1.5rem; }
+  .solo-pdf { display: block; break-inside: avoid; }
+  .solo-pdf .boton { display: inline-block; padding: .9rem 1.5rem; border-radius: .5rem; background: #111111; color: #fcfaf5; font-weight: 700; text-decoration: none; print-color-adjust: exact; }
   .regalo section { margin-top: 2.25rem; }
   .regalo footer { margin-top: 2.5rem; break-inside: avoid; }
   .regalo pre { max-height: none; overflow: visible; font-size: .875rem; }

@@ -37,9 +37,11 @@
   .regalo h1 .letras { width: auto; height: 6rem; }
   .regalo .gancho { margin-top: 1.5rem; }
   .solo-pdf { display: block; break-inside: avoid; }
+  .frase ~ .solo-pdf { margin: 1rem 0 .75rem; }
   .solo-pdf .boton { display: inline-block; padding: .9rem 1.5rem; border-radius: .5rem; background: #111111; color: #fcfaf5; font-weight: 700; text-decoration: none; print-color-adjust: exact; }
   .regalo section { margin-top: 2.25rem; }
   .regalo footer { margin-top: 2.5rem; break-inside: avoid; }
+  .frase.renglon { font-size: 1.0625rem; white-space: nowrap; }  /* en un solo renglón: partido, el enlace se copia roto */
   .regalo pre { max-height: none; overflow: visible; font-size: .875rem; }
   .pasos li, .frase { break-inside: avoid; }
   .regalo h2, .regalo h2 + p { break-after: avoid; }

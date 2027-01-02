@@ -1,1 +1,13 @@
-{ "trailingSlash": true }
+{
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/skill.md", "destination": "/mi-primera-skill/mi-primera-skill/SKILL.md" },
+    { "source": "/pregunta.md", "destination": "/preguntame-primero/preguntame-primero/SKILL.md" },
+    { "source": "/ladrillo.md", "destination": "/primer-ladrillo/primer-ladrillo/SKILL.md" }
+  ],
+  "headers": [
+    { "source": "/skill.md", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    { "source": "/pregunta.md", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    { "source": "/ladrillo.md", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+  ]
+}

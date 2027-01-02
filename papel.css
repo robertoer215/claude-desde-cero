@@ -1,0 +1,176 @@
+/* El mundo del reel «Recupera 3 horas»: papeles que caen, hojas y la carpeta «skill». Colores de COSECHA. */
+:root {
+  --tablero: #F3ECDF;
+  --punto: #C9C2B6;
+  --papel: #FFFFFF;
+  --orilla: #DCCFBB;
+  --brasa: #FFD3A8;
+  --naranja: #C05A1F;
+  --hondo: #8F400F;
+  --tinta: #4A2208;
+  --suave: #75543F;
+  --noche: #2A1206;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--tablero); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; overflow-x: hidden;
+  background: radial-gradient(var(--punto) 1px, transparent 1.4px) 0 0 / 19px 19px;
+  color: var(--tinta); font: 450 1.0625rem/1.5 Inter, system-ui, sans-serif; letter-spacing: -.011em;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+ol { list-style: none; padding: 0; }
+b { font-weight: 650; }
+a { color: inherit; text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible, pre:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+.moldes { position: absolute; width: 0; height: 0; }
+@media screen { .solo-pdf { display: none !important; } }
+
+/* ── papeles que caen ── */
+.papel { fill: var(--c, var(--papel)); stroke: var(--orilla); stroke-width: 1.5; }
+.sombra { fill: var(--tinta); opacity: .15; }
+.raya, .raya1, .linea, .solapa { fill: none; stroke: var(--punto); stroke-width: 5; stroke-linecap: round; }
+.raya1, .solapa { stroke: var(--naranja); }
+.linea { stroke-width: 2; }
+.solapa { stroke-width: 3.5; stroke-linejoin: round; }
+.cabeza { fill: var(--naranja); opacity: .28; }
+.lluvia { position: fixed; inset: 0 0 auto; height: 100vh; height: calc(100lvh + 8rem); z-index: 0;  /* pasa por debajo de la barra de Safari */ overflow: hidden; pointer-events: none; }
+.lluvia.encima { z-index: 2; }
+.cae { position: absolute; top: 0; left: var(--x); width: var(--w); animation: cae var(--dura) linear var(--tarda) infinite backwards; will-change: transform; }
+.cae svg { display: block; width: 100%; aspect-ratio: var(--a); overflow: visible; animation: mece var(--mece) ease-in-out infinite alternate; }
+@keyframes cae { from { transform: translate3d(0, -14rem, 0); } to { transform: translate3d(var(--lado), calc(100vh + 14rem), 0); } }
+@keyframes mece { from { transform: rotate(var(--g1)); } to { transform: rotate(var(--g2)); } }
+
+/* ── hojas ── */
+main { position: relative; display: grid; gap: 3.25rem; max-width: 43rem; margin: 0 auto; padding: 1.5rem 1.125rem 4rem; }
+main > section, main > footer { position: relative; z-index: 3; min-width: 0; }
+.hoja { position: relative; z-index: 3; padding: 1.5rem 1.375rem; background: var(--papel); border-radius: .375rem; box-shadow: 0 0 0 1px var(--orilla), 0 1.125rem 1.75rem -1rem rgba(74, 34, 8, .42); }
+.hoja.brasa { background: var(--brasa); box-shadow: 0 1.125rem 1.75rem -1rem rgba(74, 34, 8, .42); }
+.hoja p + p, .hoja ol + p, .hoja h2 + p { margin-top: .875rem; }
+h2 { font-size: 1.625rem; line-height: 1.16; font-weight: 650; letter-spacing: -.035em; text-wrap: balance; }
+.chica { font-size: .9375rem; color: var(--suave); }
+/* cada hoja se azota al llegar, como en el video */
+.js .azota { transform: rotate(var(--r, -1.6deg)) scale(1.05); }
+.js .azota.ya { transform: rotate(0) scale(1); transition: transform .34s cubic-bezier(.3, 1.9, .5, 1); }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; margin-top: 1.125rem; padding: .75rem 1.5rem;
+  border: 0; border-radius: .5rem; background: var(--naranja); color: #fff; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.boton:active { transform: translateY(2px); }
+.boton.listo { background: var(--tinta); color: #fff; }
+
+/* ── portada: la carpeta es el título y trae el botón ── */
+.gancho { width: fit-content; max-width: 19.5rem; font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; rotate: -1.6deg; padding: 1rem 1.25rem 1.125rem; text-wrap: balance; }
+.carpeta { position: relative; margin-top: 1.5rem; padding-top: 7.25rem; }
+.atras { position: absolute; z-index: 1; top: 3rem; left: 3%; width: 94%; height: 9rem; fill: var(--hondo); }
+h1 { display: contents; letter-spacing: -.05em; }
+.asoma {
+  position: absolute; z-index: 2; top: 0; left: 15%; width: 70%; height: 10rem; padding-top: 1.375rem; rotate: 2.2deg;
+  background: linear-gradient(var(--naranja) 0 .4rem, transparent 0) 50% 1rem / 78% 100% no-repeat, var(--papel); background: var(--papel);
+  border-radius: .375rem; box-shadow: 0 0 0 1px var(--orilla); text-align: center; font-size: clamp(2.5rem, 12.5vw, 3.75rem); line-height: 1; font-weight: 650;
+}
+.frente-titulo { position: relative; z-index: 4; display: block; text-align: center; color: #fff; font-size: clamp(6rem, 30vw, 9rem); line-height: .9; font-weight: 650; pointer-events: none; padding-top: .18em; }
+.frente { position: relative; z-index: 3; margin-top: calc(-1 * clamp(6rem, 30vw, 9rem) * 1.12); padding: calc(clamp(6rem, 30vw, 9rem) * 1.2) 9% 1.375rem; text-align: center; color: #fff; }
+.frente > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--naranja); filter: drop-shadow(0 1rem 1.125rem rgba(74, 34, 8, .34)); }
+.frente > :not(svg) { position: relative; }
+.frente p { margin-top: .75rem; font-size: .9375rem; text-wrap: balance; }
+.boton.grande { width: 100%; min-height: 4rem; margin-top: 0; background: #fff; color: var(--tinta); font-size: 1.25rem; letter-spacing: -.02em; box-shadow: 0 .25rem 0 var(--hondo); }
+.boton.grande:active { box-shadow: 0 0 0 var(--hondo); transform: translateY(.25rem); }
+.boton.grande.listo { background: var(--tinta); color: #fff; font-size: 1.0625rem; }
+
+/* ── pasos ── */
+.pasos { counter-reset: n; margin-top: 1.125rem; }
+.pasos li { counter-increment: n; position: relative; min-height: 2.25rem; padding: .25rem 0 0 3.125rem; }
+.pasos li + li { margin-top: 1rem; }
+.pasos li::before { content: counter(n); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--naranja); color: #fff; font-weight: 650; }
+.js .azota .pasos li::before { transform: scale(0); }
+.js .azota.ya .pasos li::before { transform: scale(1); transition: transform .3s cubic-bezier(.3, 2.2, .5, 1) calc(.15s + .12s * var(--i, 0)); }
+.pasos q { display: block; margin-top: .25rem; font-weight: 600; quotes: "“" "”"; }
+
+/* ── Claude Code ── */
+.cartel { position: relative; z-index: 2; width: fit-content; margin: 0 0 -1rem .5rem; padding: .75rem 1rem .875rem; background: var(--naranja); color: #fff; border-radius: .375rem; rotate: -1.4deg; box-shadow: 0 .75rem 1.125rem -.625rem rgba(74, 34, 8, .5); }
+.codigo { scroll-margin-top: 1rem; }
+.terminal { position: relative; z-index: 1; border-radius: .875rem; background: var(--noche); color: #FBEBDA; box-shadow: 0 1.5rem 2.25rem -1rem rgba(42, 18, 6, .6); font: 500 .875rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; }
+.barra { display: flex; align-items: center; gap: .4375rem; padding: 1.625rem 1rem .625rem; color: #C9A68B; font-size: .75rem; }
+.barra i { width: .6875rem; height: .6875rem; border-radius: 50%; background: #5F2D0E; }
+.barra i:first-child { background: var(--naranja); }
+.barra span { margin-left: .375rem; }
+.pantalla { padding: .375rem 1rem 3.75rem; }
+.pantalla p { overflow-wrap: anywhere; }
+.pantalla > * + * { margin-top: .625rem; }
+.pantalla b { color: #F0894A; font-weight: 700; }
+.pantalla .ok { color: var(--brasa); }
+.pantalla [data-l="usa"] span { color: var(--brasa); }
+.permiso { width: fit-content; padding: .625rem .875rem; border: 1px solid #7A4522; border-radius: .5rem; }
+.permiso p { margin: 0; }
+.si { border-radius: .25rem; color: var(--brasa); }
+.si.tocado { background: var(--naranja); color: #fff; }
+.escribe.teclea span::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: 1px; vertical-align: -.16em; background: var(--brasa); }
+.pantalla .falta { visibility: hidden; }
+.mini { position: absolute; z-index: 3; right: .875rem; bottom: -1.125rem; width: 6rem; height: 4.25rem; }
+.mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mini-atras { fill: var(--hondo); }
+.mini span { position: absolute; inset: 35% -3% 0; display: grid; place-items: center; border-radius: .125rem .125rem .5rem .5rem; background: var(--naranja); color: #fff; font: 650 1.375rem/1 Inter, sans-serif; letter-spacing: -.04em; }
+.vuela { position: absolute; z-index: 2; right: 2.25rem; bottom: 1.25rem; width: 3rem; opacity: 0; }
+.pegar { margin: 1.75rem .25rem 0; }
+.frase { font-size: 1.1875rem; line-height: 1.35; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; white-space: pre-line; }
+.pegar .chica { margin-top: 1rem; }
+
+/* ── el texto completo ── */
+.completo { scroll-margin-top: 1rem; }
+pre { margin-top: 1.125rem; padding: 1rem; max-height: 24rem; overflow: auto; border-radius: .375rem; background: #FAF5EC; font: 450 .875rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre + .chica { margin-top: 1rem; }
+.hoja.naranja { background: var(--naranja); color: #fff; box-shadow: 0 1.125rem 1.75rem -1rem rgba(74, 34, 8, .5); }
+.hoja.naranja .chica { color: #FFEBDA; }
+.pregunta { font-size: 1.625rem; line-height: 1.16; font-weight: 650; letter-spacing: -.035em; text-wrap: balance; }
+
+@media (min-width: 60rem) {
+  main { max-width: 64rem; grid-template-columns: 1fr 1fr; gap: 4rem 2.5rem; align-items: start; padding-top: 4rem; }
+  .portada, .usar, .codigo, .completo { grid-column: 1 / -1; }
+  .usar .pasos { display: grid; grid-template-columns: 1fr 1.2fr 1.6fr; gap: 1.75rem; }
+  .usar .pasos li + li { margin-top: 0; }
+  .portada { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center; min-height: min(38rem, 80vh); }
+  .gancho { font-size: 2.5rem; line-height: 1.08; max-width: 26rem; padding: 1.75rem 2rem 2rem; }
+  .carpeta { margin-top: 0; }
+  .codigo { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 2.5rem; align-items: center; }
+  .cartel { grid-column: 1 / -1; }
+  .terminal { font-size: .9375rem; }
+  footer.hoja { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cae, .cae svg { animation-play-state: paused; }
+  .js .azota, .js .azota.ya { transform: none; transition: none; }
+  .js .azota .pasos li::before, .js .azota.ya .pasos li::before { transform: none; transition: none; }
+}
+
+/* ── PDF: hoja A4 blanca, con la misma carpeta ── */
+@media print {
+  @page { size: A4; margin: 15mm 18mm; }
+  html, body { background: #fff; }
+  .lluvia, .terminal, .no-pdf, button.boton { display: none !important; }
+  a.solo-pdf { display: inline-flex; }
+  main { display: block; max-width: none; padding: 0; }
+  main > section, main > footer { margin-top: 1.5rem; }
+  .js .azota { transform: none; }
+  .js .azota .pasos li::before { transform: none; }
+  .hoja, .hoja.brasa, .hoja.naranja { box-shadow: none; }
+  .hoja { padding: 0; background: none; }
+  .hoja.brasa { padding: 1rem 1.25rem; background: var(--brasa); break-inside: avoid; }
+  .hoja.naranja { padding: 1.25rem 1.375rem; background: var(--naranja); break-inside: avoid; }
+  .gancho { padding: 0; rotate: none; font-size: 1.75rem; max-width: 30rem; }
+  .carpeta { width: 25rem; margin: 1rem auto 0; padding-top: 5.5rem; break-inside: avoid; }
+  .codigo { break-inside: avoid; }
+  .asoma { font-size: 3.25rem; }
+  .frente-titulo { font-size: 7rem; }
+  .frente { margin-top: -7.8rem; padding-top: 8.25rem; }
+  .frente > svg { filter: none; }
+  .cartel { rotate: none; margin: 0; padding: 0; background: none; color: inherit; box-shadow: none; }
+  .pegar { margin: .75rem 0 0; }
+  /* en un renglón y con la letra del sistema: con Inter el PDF parte el enlace al copiarlo */
+  .pegar .frase { font: 700 1rem/1.4 Helvetica, Arial, sans-serif; letter-spacing: 0; font-variant-ligatures: none; white-space: nowrap; }
+  pre { max-height: none; overflow: visible; padding: 1rem; font-size: .8125rem; }
+  .pasos li, .frase { break-inside: avoid; }
+  h2, h2 + p { break-after: avoid; }
+}

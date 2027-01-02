@@ -21,6 +21,7 @@
   border: 1px solid var(--linea); border-radius: .5rem;
   font: 400 .9375rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
 }
+#instalar { scroll-margin-top: 9rem; }  /* al llegar desde el PDF se ve también su título */
 .regalo footer { margin-top: 5rem; }
 
 @media (min-width: 56rem) {
